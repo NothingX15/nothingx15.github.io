@@ -1,0 +1,56 @@
+body {
+  margin: 0;
+  font-family: "Input Mono", monospace;
+  background-color: #000;
+  color: #ddd;
+  line-height: 1.6;
+}
+
+header {
+  text-align: center;
+  padding: 2rem;
+  border-bottom: 1px solid #222;
+}
+
+h1, h2 {
+  color: gold;
+}
+
+nav {
+  margin: 1rem 0;
+}
+
+nav a {
+  color: gold;
+  margin: 0 1rem;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+nav a:hover {
+  text-decoration: underline;
+}
+
+section {
+  max-width: 900px;
+  margin: 2rem auto;
+  padding: 1rem;
+  border: 1px solid #222;
+  border-radius: 8px;
+  background-color: #0a0a0a;
+}
+
+ul { list-style: none; padding: 0; }
+li { margin: 0.5rem 0; }
+
+.highlight {
+  color: gold;
+  font-weight: bold;
+}
+
+footer {
+  text-align: center;
+  padding: 2rem;
+  font-size: 0.9rem;
+  border-top: 1px solid #222;
+}

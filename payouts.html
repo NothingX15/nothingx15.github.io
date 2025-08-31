@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Payouts</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Input+Mono:wght@200;400;600&display=swap" rel="stylesheet">
+  <style>
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+      background: rgba(255, 215, 0, 0.03);
+    }
+    th, td {
+      border: 1px solid gold;
+      padding: 10px;
+      text-align: center;
+    }
+    th {
+      background: rgba(255, 215, 0, 0.1);
+      color: gold;
+    }
+    td img {
+      width: 22px;
+      height: 22px;
+      vertical-align: middle;
+      margin-right: 8px;
+    }
+    .join-btn {
+      display: inline-block;
+      padding: 12px 24px;
+      margin-top: 30px;
+      font-size: 1.2rem;
+      font-weight: bold;
+      color: black;
+      background-color: gold;
+      border: none;
+      border-radius: 6px;
+      text-decoration: none;
+      transition: 0.2s ease-in-out;
+    }
+    .join-btn:hover {
+      background-color: #e6c200;
+      transform: scale(1.05);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>💰 Total Payouts</h1>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="payouts.html">Payouts</a>
+      <a href="terms.html">Terms</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="roadmap.html">Roadmap</a>
+      <a href="ads.html">Ads</a>
+    </nav>
+  </header>
+
+  <section id="payouts">
+    <h2>Our Faucet Rewards</h2>
+
+    <!-- Table -->
+    <table>
+      <thead>
+        <tr>
+          <th>Coin</th>
+          <th>Amount Paid</th>
+          <th>USD</th>
+        </tr>
+      </thead>
+      <tbody id="payoutTable">
+        <tr><td colspan="3">Loading payouts...</td></tr>
+      </tbody>
+    </table>
+
+    <!-- Join button -->
+    <a href="https://t.me/YOUR_FAUCET_BOT" target="_blank" class="join-btn">🚀 Join Faucet</a>
+  </section>
+
+  <footer>
+    <p>&copy; 2025 NothingX Project. All rights reserved.</p>
+  </footer>
+
+  <!-- Supabase -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase.js"></script>
+  <script>
+    // Map each coin to its local logo file
+    const coinLogos = {
+      BTC: "btc.png",
+      ETH: "eth.png",
+      TON: "ton.png",
+      TRUMP: "trump.png",
+      SOL: "Solana_logo.png",
+      BNB: "bnb.png",
+      PEPE: "pepe.png",
+      POL: "pol.jpeg",
+      TRON: "trx.png",
+      DOGE: "doge.png",
+      XRP: "xrp.jpg"
+    };
+
+    async function loadPayouts() {
+      const { data, error } = await supabase.from("payouts").select("*");
+      const table = document.getElementById("payoutTable");
+      table.innerHTML = "";
+
+      if (error) {
+        table.innerHTML = "<tr><td colspan='3'>Error loading payouts</td></tr>";
+        return;
+      }
+
+      if (!data.length) {
+        table.innerHTML = "<tr><td colspan='3'>No payouts yet</td></tr>";
+        return;
+      }
+
+      data.forEach(row => {
+        const tr = document.createElement("tr");
+        const logo = coinLogos[row.coin] || "logos/default.png";
+        tr.innerHTML = `
+          <td><img src="${logo}" alt="${row.coin}"> ${row.coin}</td>
+          <td>${row.amount}</td>
+          <td>${row.usd || "—"}</td>
+        `;
+        table.appendChild(tr);
+      });
+    }
+    loadPayouts();
+  </script>
+</body>
+</html>
